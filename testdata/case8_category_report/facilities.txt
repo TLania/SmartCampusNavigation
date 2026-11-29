@@ -1,0 +1,9 @@
+# FacilityID|FacilityName|BuildingName|Category
+F001|Room 101|Engineering Building|Classroom
+F002|Main Reading Room|Library|Library
+F003|Room 205|Science Building|CLASSROOM
+F004|Computer Lab A|Science Building|Computer Lab
+F005|Reading Annex|Library|LIBRARY
+F006|Room 110|Business Building|classroom
+F007|Computer Lab B|Engineering Building|computer lab
+F008|Snack Bar|Atlantis Hall|Cafeteria

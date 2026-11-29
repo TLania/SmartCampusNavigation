@@ -1,0 +1,9 @@
+# FacilityID|FacilityName|BuildingName|Category
+F001|Room 101|Engineering Building|Classroom
+F002|Main Reading Room|Library|Library
+F003|Room 101|Business Building|CLASSROOM
+F004|Computer Lab A|Science Building|Computer Lab
+F005|Computer Lab B|Engineering Building|computer lab
+F006|Fitness Center|Gym|Recreation
+F007|room 101|Library|classroom
+F008| Tutoring Center |Library| Library 
