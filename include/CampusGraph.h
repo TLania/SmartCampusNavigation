@@ -72,6 +72,9 @@ public:
     // BFS from named building to named destination: prints out shortest path between the two locations.
     // Prints one building at a time and amount of connections. Same start and finish has 0 connections. If there is no path, it will not print.
     void DisplayPaths(const string& startName, const string& endName) const;
+
+    // Graph Connectivity Report: Display total buildings, total connections, highest degree, isolated buildings, and connected components.
+    void DisplayConnectivityReport() const;  
 };
 
 #endif // CAMPUS_GRAPH_H

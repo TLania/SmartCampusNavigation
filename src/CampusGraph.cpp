@@ -387,3 +387,65 @@ void CampusGraph::DisplayPaths(const string& startName, const string& endName) c
 
     cout << "Connections: " << distance.at(end) << endl;
 }
+
+// Display information about building connectivity and search.
+void CampusGraph::DisplayConnectivityReport() const {
+    if(buildings.empty()){ // Check to see if there are any buildings
+        cout << "No buildings are loaded." << endl;
+        cout << "Total buildings: 0" << endl;
+        cout << "total connections: 0" << endl;
+        cout << "Highest Degree: N/A" << endl;
+        cout << "Isolated Buildings: N/A" << endl;
+        cout << "Connected Components: N/A" << endl;
+        return;
+    }
+    
+    cout << "Total buildings " << buildings.size() << endl;
+    cout << "Total connections: " << connectionCount << endl;
+    
+    // Calculate highest degree
+    size_t highestDegree = 0;
+    for(size_t i = 0; i < adjacency.size(); ++i){
+        if(adjacency.at(i).size() > highestDegree){
+            highestDegree = adjacency.at(i).size();
+        }
+    }
+    cout << "Hiest degree building(s): "  << endl;
+    for(size_t i = 0; i < buildings.size(); ++i){
+        if(adjacency.at(i).size() == highestDegree){
+            cout << buildings.at(i) << " (" << highestDegree << ")" << endl;
+        }
+    }
+
+    // Isolated Buildings
+    cout << "Isolated building(s): " << endl;
+    bool foundIsolated = false;
+    for(size_t i = 0; i < buildings.size(); ++i){
+        if(adjacency.at(i).empty()){
+            cout << buildings.at(i) << endl;
+            foundIsolated = true;
+        }
+    }
+    if (foundIsolated == false){
+        cout << "None" << endl;
+    }
+
+    // Count Connected Components
+    vector<bool> counted(buildings.size(), false);
+    int compCount = 0;
+    for(size_t i = 0; i < buildings.size(); ++i){
+        if(!counted.at(i)){
+            vector<int> visitOrder;
+            vector<int> distance;
+
+            breadthFirstSearch((int)i, visitOrder, distance);
+            for (size_t j = 0; j < visitOrder.size(); ++j){
+                counted.at(visitOrder.at(j)) = true;
+            }
+
+            compCount++;
+        }
+    }
+
+    cout << "Connected components: " << compCount << endl;
+}
