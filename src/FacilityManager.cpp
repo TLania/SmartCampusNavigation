@@ -199,3 +199,54 @@ void FacilityManager::SearchByID(const string& id) const {
     cout << "Found: " << found.GetName() << " | " << found.GetBuilding() << " | "
          << found.GetCategory() << endl;
 }
+
+// Prints the facilities at the given list positions, then the number of matches
+void FacilityManager::printMatches(const string& heading, const vector<int>& positions) const {
+    if (positions.empty()) {
+        cout << "No facilities found with " << heading << "." << endl;
+        cout << "Matches: 0" << endl;
+        return;
+    }
+
+    cout << "Facilities with " << heading << ":" << endl;
+    for (size_t i = 0; i < positions.size(); i++) {
+        facilities.at(positions.at(i)).Display();
+    }
+    cout << "Matches: " << positions.size() << endl;
+}
+
+// Complete-name search. Trimmed, compared ignoring case, internal spaces must match, partial name does not match
+void FacilityManager::SearchByName(const string& name) const {
+    string cleaned = trim(name);
+    if (cleaned.empty()) {
+        cout << "Error: the facility name cannot be blank." << endl;
+        return;
+    }
+
+    string wanted = toUpperCase(cleaned);
+    vector<int> positions;
+    for (size_t i = 0; i < facilities.size(); i++) {
+        if (toUpperCase(facilities.at(i).GetName()) == wanted) {
+            positions.push_back((int)i);
+        }
+    }
+    printMatches("name \"" + cleaned + "\"", positions);
+}
+
+// Complete-category search. Same rules as the name search
+void FacilityManager::SearchByCategory(const string& category) const {
+    string cleaned = trim(category);
+    if (cleaned.empty()) {
+        cout << "Error: the category cannot be blank." << endl;
+        return;
+    }
+
+    string wanted = toUpperCase(cleaned);
+    vector<int> positions;
+    for (size_t i = 0; i < facilities.size(); i++) {
+        if (toUpperCase(facilities.at(i).GetCategory()) == wanted) {
+            positions.push_back((int)i);
+        }
+    }
+    printMatches("category \"" + cleaned + "\"", positions);
+}

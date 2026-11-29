@@ -35,6 +35,7 @@ private:
     bool isValidID(const string& id) const;
     string findBuilding(const vector<string>& buildingNames, const string& name) const;
     string findCategory(const string& name) const;
+     void printMatches(const string& heading, const vector<int>& positions) const;
 
 public:
     // File input. Prints a warning for rejected record and summary line, then returns the number of accepted facilities
@@ -52,6 +53,13 @@ public:
 
     // Prints one of three outcomes - invalid format, valid but not found, or found.
     void SearchByID(const string& id) const;
+
+
+    // Search by facility name. Prints every match in file order and the number of matches
+    void SearchByName(const string& name) const;
+
+    // Search by category. Prints every match in file order and the number of matches
+    void SearchByCategory(const string& category) const;
 };
 
 #endif // FACILITY_MANAGER_H
