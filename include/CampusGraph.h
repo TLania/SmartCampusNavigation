@@ -68,6 +68,10 @@ public:
     // BFS from the named building: prints the reachable buildings in visit order with their distance in connections, then "Reachable: X of Y".
     // An unknown name prints an error and nothing else.
     void DisplayReachable(const string& startName) const;
+
+    // BFS from named building to named destination: prints out shortest path between the two locations.
+    // Prints one building at a time and amount of connections. Same start and finish has 0 connections. If there is no path, it will not print.
+    void DisplayPaths(const string& startName, const string& endName) const;
 };
 
 #endif // CAMPUS_GRAPH_H

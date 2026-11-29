@@ -313,3 +313,76 @@ void CampusGraph::DisplayReachable(const string& startName) const {
     }
     cout << "Reachable: " << visitOrder.size() << " of " << buildings.size() << " buildings" << endl;
 }
+
+// Run BFS from a starting building to a destination. Find any unknown buildings and show errors.
+void CampusGraph::DisplayPaths(const string& startName, const string& endName) const{
+    string cleanedStart = trim(startName);
+    string cleanedEnd = trim(endName);
+    if(cleanedStart.empty() || cleanedEnd.empty()){ // Check if empty
+        cout << "Error: the building name cannot be blank." << endl;
+        return;
+    }
+
+    int start = FindBuilding(cleanedStart);
+    int end = FindBuilding(cleanedEnd);
+
+    if(start < 0){ // Check if start building is known
+        cout << "Error: unknown building: " << cleanedStart << endl;
+        return;
+    }
+    if(end < 0){ // Check if end building is known
+        cout << "Error: unknown building: " << cleanedEnd << endl;
+        return;
+    }
+
+    // If start and end building is the same
+    if(start == end){
+        cout << buildings.at(start) << endl;
+        cout << "Connections: 0" << endl;
+        return;
+    }
+
+    vector<bool> visited(buildings.size(), false);
+    vector<int> distance(buildings.size(), -1);
+    vector<int> parent(buildings.size(), -1);
+
+    // Begin search
+    queue<int> pending;
+    visited.at(start) = true;
+    distance.at(start) = 0;
+    pending.push(start);
+
+    while(!pending.empty()){
+        int current = pending.front();
+        pending.pop();
+        const vector<int>& nearby = adjacency.at(current);
+        for(size_t i = 0; i < nearby.size(); ++i){
+            int next = nearby.at(i);
+
+            if(!visited.at(next)){
+                visited.at(next) = true;
+                distance.at(next) = distance.at(current) + 1;
+                parent.at(next) = current;
+                pending.push(next);
+            }
+        }
+    }
+
+    // If there is no available path
+    if(distance.at(end) == -1){
+        cout << "No path exists from " << buildings.at(start) << " to " << buildings.at(end)
+             << "." << endl;
+        return;
+    }
+
+    // Print out each building it visits in order, and amount of connections
+    vector<int> path;
+    for(int current = end; current != -1; current = parent.at(current)){
+        path.push_back(current);
+    }
+    for(int i = (int)path.size() - 1; i >= 0; --i){
+        cout << buildings.at(path.at(i)) << endl;
+    }
+
+    cout << "Connections: " << distance.at(end) << endl;
+}
