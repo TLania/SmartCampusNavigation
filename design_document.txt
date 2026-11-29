@@ -1,16 +1,16 @@
-Design Document Project 2 - Milestone 1
+Design Document Project 2 - Final Submission
 
 1. Main classes and modules
 ````````````````````````````````````````````````````````````````````````````````````````````````````````````
 Facility          Facility record: ID, name, building, category.
-FacilityManager   Loads facilities.txt, validates records, keeps the facility  list, and searches by ID through the hash table.
+FacilityManager   Loads facilities.txt, validates records, keeps the facility  list, and searches by ID through the hash table. Also searches by complete name and complete category and prints the category report.
 HashTable         Custom hash table that uses separate chaining; HashNode is one link in a chain. Stores ID -> position of the facility in the FacilityManager list.
-CampusGraph       Buildings, connections, graph display, degrees and BFS.
+CampusGraph       Buildings, connections, graph display, degrees, BFS reachability, shortest path and the connectivity report.
 DepartmentNode    Tree node: name, parent, children, depth.
-DepartmentTree    Department tree: loading, add, search, hierarchy and preorder display. Owns and deletes its nodes.
+DepartmentTree    Department tree: loading, add, search, hierarchy display, preorder, postorder and level-order traversals, and statistics. Owns and deletes its nodes.
 Utils             Shared text helpers (trim, upper-case, split on '|', skip blank and comment lines).
 main.cpp          Argument handling, loading order and the menu.
-
+ 
 2. Hash table
 ````````````````````````````````````````````````````````````````````````````````````````````````````````````
 Key: the facility ID, trimmed and converted to uppercase before hashing and
@@ -70,3 +70,19 @@ Blank lines and lines whose first non-space character is '#' are skipped.
 Fields are separated by '|'. A rejected record prints "Warning: <file> line <a>: <reasoning>" (an unknown building or parent is named), and each file prints "<file>: A accepted, B rejected".
  A file that cannot be opened prints an error and is treated as empty. Facility IDs must be F plus three digits; facility records must name a building from buildings.txt.
 Nothing hard-coded: all data comes from the files in the data directory (default data/, or the folder given on the command line).
+
+6. Facility name and category search
+````````````````````````````````````````````````````````````````````````````````````````````````````````````
+Both searches need the complete name or category. The text typed is trimmed at both ends and compared with each stored name (or category)
+after both are converted to uppercase, so capitalization and outer spaces do not matter, while spaces inside the text must match. The search goes through the facility list in file order,
+so every match is shown in file order followed by "Matches: Y".
+When nothing matches, a message and "Matches: 0" are shown. Names are not unique, so facilities that share a name are all shown.
+A linear scan is used because the hash table is keyed by ID only. One private function prints the matches for both searches.
+ 
+7. Facility category report
+````````````````````````````````````````````````````````````````````````````````````````````````````````````
+Each facility keeps the first accepted spelling of its category. The spelling is recorded only after a record is accepted, so a rejected record cannot add a category.
+FacilityManager keeps the distinct categories in the order they were first accepted. The report counts the facilities in each category, grouping spellings that differ
+only by capitalization, and prints the count and the percentage of all loaded facilities to one decimal place (count * 100 / total), followed by the total.
+The first column is as wide as the longest category, so category length has no fixed limit. When no facilities are loaded, the report says so and shows a total of zero;
+that case is handled before any division, so there is no division by zero.
