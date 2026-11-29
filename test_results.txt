@@ -1,4 +1,4 @@
-Test results Project 2 - Milestone 1
+Test results Project 2 - Final Submission
 ````````````````````````````````````````````````````````````````````````````````````````
 Build: g++ -Iinclude -o campus src/*.cpp 
 Run: ./campus [data-directory]   (default data/; test cases use ./campus testdata/<case>)
@@ -6,10 +6,10 @@ Each test lists: Description, data directory, input, expected result, actual res
 Actual output has the repeated menu listing and the 'Enter your choice:' prompt removed. 
 Tests that do not concern file loading, leaves out the startup loading lines as shown in test 1.
 ````````````````````````````````````````````````````````````````````````````````````````
-
+ 
 Test 1: Sample files load (default data/ directory, no argument)
 Data directory: data/ (default, no argument)
-Input: 10
+Input: 18
 Expected: Summaries: buildings 7/0, connections 6/0, facilities 10/0 with hash stats (capacity 13, entries 10, collisions 1), departments 7/0. No warnings.
 Actual:
     Smart Campus Navigation and Facility Analytics System
@@ -21,10 +21,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 2: Comment lines, blank lines, and records with too few or too many fields
 Data directory: testdata/case1_bad_records
-Input: 10
+Input: 18
 Expected: Comment and blank lines are skipped silently but still counted in line numbers (the first bad building is line 5). 'Expected: <layout>' warnings: connections lines 7 and 8, facilities lines 4 and 5, departments line 7.
 Actual:
     Smart Campus Navigation and Facility Analytics System
@@ -36,8 +36,8 @@ Actual:
     Warning: connections.txt line 4: Building cannot connect to itself
     Warning: connections.txt line 5: Building is not in buildings.txt: Atlantis
     Warning: connections.txt line 6: Building is not in buildings.txt: Atlantis
-    Warning: connections.txt line 7: Expected: BuildingA|BuildingB
-    Warning: connections.txt line 8: Expected: BuildingA|BuildingB
+    Warning: connections.txt line 7: Expected BuildingA|BuildingB
+    Warning: connections.txt line 8: Expected BuildingA|BuildingB
     Warning: connections.txt line 11:  Building name is empty
     connections.txt: 3 accepted, 7 rejected
     Warning: facilities.txt line 3: Duplicate facility ID (the first record is kept)
@@ -50,16 +50,16 @@ Actual:
     Warning: departments.txt line 4: Parent department is not in the tree: Nowhere
     Warning: departments.txt line 5: Duplicate department name
     Warning: departments.txt line 6: Only the root can have parent: none
-    Warning: departments.txt line 7: Expected DepartmentName|ParentName
-    Warning: departments.txt line 9: Missing a required field
+    Warning: departments.txt line 7: Expected DepartmentName|ParentName)
+    Warning: departments.txt line 9: Missing a required fieldy
     departments.txt: 3 accepted, 5 rejected
     Goodbye.
 Exit code: 0
 Result: PASS
-
-Test 3: A missing file: connections.txt and facilities.txt are absent; menu 3 then Exit
+ 
+Test 3: A missing file: connections.txt and facilities.txt are absent; menu 5 then Exit
 Data directory: testdata/case2_missing_files
-Input: 3, 10
+Input: 5, 18
 Expected: 'Error: cannot open <path> - treating it as empty.' and a 0/0 summary for each missing file; the other files still load; the menu still works.
 Actual:
     Smart Campus Navigation and Facility Analytics System
@@ -81,10 +81,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
-Test 4: Duplicate building name (LIBRARY after Library) and duplicate facility ID (f001 after F001), differing only by capitalization; menu 3 and 1
+ 
+Test 4: Duplicate building name (LIBRARY after Library) and duplicate facility ID (f001 after F001), differing only by capitalization; menu 5 and 1
 Data directory: testdata/case1_bad_records
-Input: 3, 1, 10
+Input: 5, 1, 18
 Expected: Warnings for buildings.txt line 5 and facilities.txt line 3 (first record kept). The graph shows Library once, and the listing still shows the original F001 record.
 Actual:
     Smart Campus Navigation and Facility Analytics System
@@ -96,8 +96,8 @@ Actual:
     Warning: connections.txt line 4: Building cannot connect to itself
     Warning: connections.txt line 5: Building is not in buildings.txt: Atlantis
     Warning: connections.txt line 6: Building is not in buildings.txt: Atlantis
-    Warning: connections.txt line 7: Expected: BuildingA|BuildingB
-    Warning: connections.txt line 8: Expected: BuildingA|BuildingB
+    Warning: connections.txt line 7: Expected BuildingA|BuildingB
+    Warning: connections.txt line 8: Expected BuildingA|BuildingB
     Warning: connections.txt line 11:  Building name is empty
     connections.txt: 3 accepted, 7 rejected
     Warning: facilities.txt line 3: Duplicate facility ID (the first record is kept)
@@ -110,8 +110,8 @@ Actual:
     Warning: departments.txt line 4: Parent department is not in the tree: Nowhere
     Warning: departments.txt line 5: Duplicate department name
     Warning: departments.txt line 6: Only the root can have parent: none
-    Warning: departments.txt line 7: Expected DepartmentName|ParentName
-    Warning: departments.txt line 9: Missing a required field
+    Warning: departments.txt line 7: Expected DepartmentName|ParentName)
+    Warning: departments.txt line 9: Missing a required fieldy
     departments.txt: 3 accepted, 5 rejected
     Campus graph (building: neighbors in connection order):
     Library: Student Union, Science Building
@@ -127,10 +127,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
-Test 5: Unknown building references (connections and facilities), duplicate and reversed connection, unknown department parent; menu 4 and 8
+ 
+Test 5: Unknown building references (connections and facilities), duplicate and reversed connection, unknown department parent; menu 6 and 11
 Data directory: testdata/case1_bad_records
-Input: 4, 8, 10
+Input: 6, 11, 18
 Expected: Each bad record is rejected with a warning naming the unknown building or parent. The reversed duplicate student union|LIBRARY (line 3) is rejected, so Library has degree 2 and there are 3 connections. Only University, College of Science and Chemistry are in the tree.
 Actual:
     Smart Campus Navigation and Facility Analytics System
@@ -142,8 +142,8 @@ Actual:
     Warning: connections.txt line 4: Building cannot connect to itself
     Warning: connections.txt line 5: Building is not in buildings.txt: Atlantis
     Warning: connections.txt line 6: Building is not in buildings.txt: Atlantis
-    Warning: connections.txt line 7: Expected: BuildingA|BuildingB
-    Warning: connections.txt line 8: Expected: BuildingA|BuildingB
+    Warning: connections.txt line 7: Expected BuildingA|BuildingB
+    Warning: connections.txt line 8: Expected BuildingA|BuildingB
     Warning: connections.txt line 11:  Building name is empty
     connections.txt: 3 accepted, 7 rejected
     Warning: facilities.txt line 3: Duplicate facility ID (the first record is kept)
@@ -156,8 +156,8 @@ Actual:
     Warning: departments.txt line 4: Parent department is not in the tree: Nowhere
     Warning: departments.txt line 5: Duplicate department name
     Warning: departments.txt line 6: Only the root can have parent: none
-    Warning: departments.txt line 7: Expected DepartmentName|ParentName
-    Warning: departments.txt line 9: Missing a required field
+    Warning: departments.txt line 7: Expected DepartmentName|ParentName)
+    Warning: departments.txt line 9: Missing a required fieldy
     departments.txt: 3 accepted, 5 rejected
     Building          Degree
     Library           2
@@ -172,10 +172,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 6: ID searches: successful (F004), lowercase (f004), invalid format (004), not found (F999)
 Data directory: data/ (default, no argument)
-Input: 2, F004, 2, f004, 2, 004, 2, F999, 10
+Input: 2, F004, 2, f004, 2, 004, 2, F999, 18
 Expected: F004 and f004 both give 'Found: Computer Lab A | Science Building | Computer Lab'; 004 gives the invalid-format message; F999 gives 'Not found' with the normalized ID.
 Actual:
     Enter facility ID: Found: Computer Lab A | Science Building | Computer Lab
@@ -185,10 +185,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 7: Hash collision: own test data where F001, F017 and F020 share a bucket (capacity 13), with a duplicate f001 in the file; then search F001, F017, f020
 Data directory: testdata/case3_collision
-Input: 2, F001, 2, F017, 2, f020, 10
+Input: 2, F001, 2, F017, 2, f020, 18
 Expected: HASH-7 diagnostic: capacity 13, 4 entries, 2 collisions (F017 and F020 each land in a non-empty bucket). The rejected duplicate adds no collision. All three IDs are found with their own data; F001 is the original record.
 Actual:
     Smart Campus Navigation and Facility Analytics System
@@ -204,10 +204,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 8: Duplicate-key attempt does not change the collision count: the same data without the duplicate line
 Data directory: testdata/case3b_collision_no_duplicate
-Input: 10
+Input: 18
 Expected: Identical diagnostic to the previous test (4 entries, 2 collisions) and no warning, so the rejected duplicate in the previous test changed nothing.
 Actual:
     Smart Campus Navigation and Facility Analytics System
@@ -219,10 +219,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 9: BFS: connected start (Library), isolated start (Observatory), unknown start (Atlantis), and a name with a space (Engineering Building)
 Data directory: data/ (default, no argument)
-Input: 5, Library, 5, Observatory, 5, Atlantis, 5, Engineering Building, 10
+Input: 7, Library, 7, Observatory, 7, Atlantis, 7, Engineering Building, 18
 Expected: Library: visit order Library, Student Union, Business Building, Science Building, Gym, Engineering Building with distances 0,1,1,2,2,3; Reachable 6 of 7. Observatory: alone, Reachable 1 of 7. Atlantis: error naming it, back to the menu. Engineering Building: starts at distance 0, Reachable 6 of 7.
 Actual:
     Enter starting building: Library (distance 0)
@@ -245,10 +245,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 10: BFS on a graph with multiple connected components (A1-A2-A3, B1-B2, C1, D1): starts A1, B1, C1
 Data directory: testdata/case4_components
-Input: 5, A1, 5, B1, 5, C1, 10
+Input: 7, A1, 7, B1, 7, C1, 18
 Expected: A1 reaches only A1, A2, A3 (distances 0,1,2), Reachable 3 of 7; B1 reaches B1, B2, Reachable 2 of 7; isolated C1 reaches only itself, Reachable 1 of 7.
 Actual:
     Enter starting building: A1 (distance 0)
@@ -263,10 +263,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
-Test 11: Empty tree: hierarchy and preorder messages, then add the root (input: 8, 9, 6, University, 8, 9)
+ 
+Test 11: Empty tree: hierarchy and preorder messages, then add the root (input: 11, 12, 9, University, 11, 12)
 Data directory: testdata/case5_empty_tree
-Input: 8, 9, 6, University, 8, 9, 10
+Input: 11, 12, 9, University, 11, 12, 18
 Expected: 'No departments are loaded.' twice; adding asks only for the name (no parent prompt) and prints 'Added root department: University'; the hierarchy and preorder then show University.
 Actual:
     No departments are loaded.
@@ -277,10 +277,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 12: Root-only tree: hierarchy, preorder, and search for the root
 Data directory: testdata/case6_root_only
-Input: 8, 9, 7, University, 10
+Input: 11, 12, 10, University, 18
 Expected: University alone in both displays; search shows Parent: None, Direct children: 0, Depth: 0.
 Actual:
     University
@@ -292,10 +292,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 13: Department searches (sample tree): the root in lowercase, a non-root with padding and mixed case, and a missing department
 Data directory: data/ (default, no argument)
-Input: 7, university, 7,   computer SCIENCE , 7, Biology, 10
+Input: 10, university, 10,   computer SCIENCE , 10, Biology, 18
 Expected: university: Parent None, 2 children, depth 0. computer SCIENCE: Computer Science, parent College of Engineering, 0 children, depth 2. Biology: not found.
 Actual:
     Enter department name: Department: University
@@ -310,10 +310,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 14: Adding departments: unknown parent (Chemistry under Ghost), duplicate name (physics), and a name with spaces (Data Science Lab under college of science); then 8 and 9
 Data directory: data/ (default, no argument)
-Input: 6, Chemistry, Ghost, 6, physics, University, 6, Data Science Lab, college of science, 8, 9, 10
+Input: 9, Chemistry, Ghost, 9, physics, University, 9, Data Science Lab, college of science, 11, 12, 18
 Expected: Unknown parent and duplicate each print an error naming the problem and leave the tree unchanged (no Chemistry, Physics still once). Data Science Lab is added under College of Science and appears last under it.
 Actual:
     Enter new department name: Enter parent department name: Error: Parent department is not in the tree: Ghost
@@ -331,10 +331,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 15: Hierarchy and preorder traversal of the sample tree
 Data directory: data/ (default, no argument)
-Input: 8, 9, 10
+Input: 11, 12, 18
 Expected: Hierarchy indented 4 spaces per depth (University at column 0), then the preorder sequence on one unindented line.
 Actual:
     University
@@ -348,18 +348,19 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 16: Invalid menu input, text at prompts, blank names, and repeated operations after errors
 Data directory: data/ (default, no argument)
-Input: <blank>, abc, 5abc, -1, 3.5, 99, 6, <blank>, 5, <blank>, 2, <blank>, 7, <blank>, 5, Nowhere, 5, Gym, 2, F999, 2, F008, 10
-Expected: Blank, letters, mixed text, negative, decimal and out-of-range menu input each print 'Error: Enter a number from 1 to 10.' and the menu returns. A blank department name, building name, facility ID and department search each print their own blank-name error and return to the menu. After the errors, a bad BFS start and a bad ID are followed by a good BFS (Gym) and a good ID (F008) that work normally.
+Input: <blank>, abc, 5abc, -1, 3.5, 99, 19, 9, <blank>, 7, <blank>, 2, <blank>, 10, <blank>, 7, Nowhere, 7, Gym, 2, F999, 2, F008, 18
+Expected: Blank, letters, mixed text, negative, decimal and out-of-range menu input (99 and 19, just past the last option) each print 'Error: Enter a number from 1 to 18.' and the menu returns. A blank department name, building name, facility ID and department search each print their own blank-name error and return to the menu. After the errors, a bad BFS start and a bad ID are followed by a good BFS (Gym) and a good ID (F008) that work normally.
 Actual:
-    Error: Enter a number from 1 to 10.
-    Error: Enter a number from 1 to 10.
-    Error: Enter a number from 1 to 10.
-    Error: Enter a number from 1 to 10.
-    Error: Enter a number from 1 to 10.
-    Error: Enter a number from 1 to 10.
+    Error: Enter a number from 1 to 18.
+    Error: Enter a number from 1 to 18.
+    Error: Enter a number from 1 to 18.
+    Error: Enter a number from 1 to 18.
+    Error: Enter a number from 1 to 18.
+    Error: Enter a number from 1 to 18.
+    Error: Enter a number from 1 to 18.
     Enter new department name: Error: Department name cannot be blank.
     Enter starting building: Error: the building name cannot be blank.
     Enter facility ID: Error: Facility ID cannot be blank.
@@ -377,10 +378,10 @@ Actual:
     Goodbye.
 Exit code: 0
 Result: PASS
-
+ 
 Test 17: Menu additions stay in memory: data/departments.txt is not modified by adding a department
 Data directory: data/ (default, no argument)
-Input: 6, Biology, College of Science, 10
+Input: 9, Biology, College of Science, 18
 Expected: 'Added department: Biology (parent: College of Science)'; the checksum of data/departments.txt is identical before and after.
 Actual:
     Enter new department name: Enter parent department name: Added department: Biology (parent: College of Science)
@@ -390,5 +391,162 @@ Actual:
 Exit code: 0
 Result: PASS
 
+Test 18: Multiple facilities with the same name: name search returns every one, in file order, with a count (also: a name differing only by capitalization in the data file)
+Data directory: testdata/case7_facility_search
+Input: 3, Room 101, 18
+Expected: Loading shows 8 accepted, 0 rejected and no warnings. Searching 'Room 101' prints all three facilities that share the name, in file order (F001, F003, F007; F007 is stored as 'room 101' and still matches), each with its stored category spelling 'Classroom', then 'Matches: 3'.
+Actual:
+    Smart Campus Navigation and Facility Analytics System
+    Data directory: testdata/case7_facility_search
+    buildings.txt: 7 accepted, 0 rejected
+    connections.txt: 6 accepted, 0 rejected
+    facilities.txt: 8 accepted, 0 rejected (hash capacity 13, entries 8, collisions 0)
+    departments.txt: 7 accepted, 0 rejected
+    Enter facility name: Facilities with name "Room 101":
+    F001 | Room 101 | Engineering Building | Classroom
+    F003 | Room 101 | Business Building | Classroom
+    F007 | room 101 | Library | Classroom
+    Matches: 3
+    Goodbye.
+Exit code: 0
+Result: PASS
+ 
+Test 19: Name search ignores capitalization and outer whitespace (the data file also has spaces around a name)
+Data directory: testdata/case7_facility_search
+Input: 3, '  ROOM 101  ', 3, tutoring center, 18
+Expected: '  ROOM 101  ' is trimmed and matched ignoring case, giving the same three facilities and 'Matches: 3'; the heading shows the trimmed text. 'tutoring center' finds F008, whose name and category had spaces around them in the file, with 'Matches: 1'.
+Actual:
+    Enter facility name: Facilities with name "ROOM 101":
+    F001 | Room 101 | Engineering Building | Classroom
+    F003 | Room 101 | Business Building | Classroom
+    F007 | room 101 | Library | Classroom
+    Matches: 3
+    Enter facility name: Facilities with name "tutoring center":
+    F008 | Tutoring Center | Library | Library
+    Matches: 1
+    Goodbye.
+Exit code: 0
+Result: PASS
+ 
+Test 20: Name search with no match, and with only part of a name (a complete name is required)
+Data directory: testdata/case7_facility_search
+Input: 3, Room 999, 3, Room, 18
+Expected: 'Room 999' prints 'No facilities found with name "Room 999".' and 'Matches: 0'. 'Room' alone also finds nothing, because the complete name is required.
+Actual:
+    Enter facility name: No facilities found with name "Room 999".
+    Matches: 0
+    Enter facility name: No facilities found with name "Room".
+    Matches: 0
+    Goodbye.
+Exit code: 0
+Result: PASS
+ 
+Test 21: Category search matches and ignores capitalization and outer whitespace (data file has Classroom, CLASSROOM and classroom)
+Data directory: testdata/case7_facility_search
+Input: 4, Classroom, 4, '  computer LAB  ', 4, library, 18
+Expected: 'Classroom' finds F001, F003 and F007 (the file spells it Classroom, CLASSROOM and classroom) with 'Matches: 3'. '  computer LAB  ' finds F004 and F005 with 'Matches: 2'. 'library' finds F002 and F008 with 'Matches: 2'. Every result shows the first accepted category spelling.
+Actual:
+    Enter category: Facilities with category "Classroom":
+    F001 | Room 101 | Engineering Building | Classroom
+    F003 | Room 101 | Business Building | Classroom
+    F007 | room 101 | Library | Classroom
+    Matches: 3
+    Enter category: Facilities with category "computer LAB":
+    F004 | Computer Lab A | Science Building | Computer Lab
+    F005 | Computer Lab B | Engineering Building | Computer Lab
+    Matches: 2
+    Enter category: Facilities with category "library":
+    F002 | Main Reading Room | Library | Library
+    F008 | Tutoring Center | Library | Library
+    Matches: 2
+    Goodbye.
+Exit code: 0
+Result: PASS
+ 
+Test 22: Category search with no match, and with only part of a category
+Data directory: testdata/case7_facility_search
+Input: 4, Cafeteria, 4, Class, 18
+Expected: 'Cafeteria' and 'Class' (only part of 'Classroom') each print 'No facilities found with category ...' and 'Matches: 0'.
+Actual:
+    Enter category: No facilities found with category "Cafeteria".
+    Matches: 0
+    Enter category: No facilities found with category "Class".
+    Matches: 0
+    Goodbye.
+Exit code: 0
+Result: PASS
+ 
+Test 23: Blank name and blank category show an error and return to the menu; a good search works afterwards
+Data directory: testdata/case7_facility_search
+Input: 3, <blank>, 4, '   ', 3, Fitness Center, 18
+Expected: A blank name prints 'Error: the facility name cannot be blank.' and a blank category (spaces only) prints 'Error: the category cannot be blank.' Each returns to the menu, and the following search for 'Fitness Center' returns F006 with 'Matches: 1'.
+Actual:
+    Enter facility name: Error: the facility name cannot be blank.
+    Enter category: Error: the category cannot be blank.
+    Enter facility name: Facilities with name "Fitness Center":
+    F006 | Fitness Center | Gym | Recreation
+    Matches: 1
+    Goodbye.
+Exit code: 0
+Result: PASS
+ 
+Test 24: Category report: capitalization differences grouped under the first accepted spelling; a rejected record's category is not counted; percentages computed to one decimal
+Data directory: testdata/case8_category_report
+Input: 16, 18
+Expected: facilities.txt: 7 accepted, 1 rejected, with a warning naming the unknown building Atlantis Hall (line 9). The rejected record's category (Cafeteria) is not in the report. Categories appear in first-accepted order with first-accepted spelling: Classroom 3 (42.9%), Library 2 (28.6%), Computer Lab 2 (28.6%), then 'Total facilities: 7'. The one-decimal percentages add to 100.1 because of rounding (3/7 = 42.857, 2/7 = 28.571).
+Actual:
+    Smart Campus Navigation and Facility Analytics System
+    Data directory: testdata/case8_category_report
+    buildings.txt: 7 accepted, 0 rejected
+    connections.txt: 6 accepted, 0 rejected
+    Warning: facilities.txt line 9: This building is not in buildings.txt: Atlantis Hall
+    facilities.txt: 7 accepted, 1 rejected (hash capacity 13, entries 7, collisions 0)
+    departments.txt: 7 accepted, 0 rejected
+    Facility category report:
+    Category      Count  Percent
+    Classroom         3    42.9%
+    Library           2    28.6%
+    Computer Lab      2    28.6%
+    Total facilities: 7
+    Goodbye.
+Exit code: 0
+Result: PASS
+ 
+Test 25: Empty facilities.txt: every facility option shows an empty-state or zero-match message, the category report shows none and a total of zero (no division by zero)
+Data directory: testdata/case9_empty_facilities
+Input: 1, 2, F001, 3, Room 101, 4, Classroom, 16, 18
+Expected: Loading shows 0 accepted, 0 rejected with hash entries 0 and collisions 0. Option 1 prints 'No facilities are loaded.' ID F001 is not found. The name and category searches print the no-match message with 'Matches: 0'. The category report prints 'No facilities are available for a category report.' and 'Total facilities: 0'. No crash.
+Actual:
+    Smart Campus Navigation and Facility Analytics System
+    Data directory: testdata/case9_empty_facilities
+    buildings.txt: 7 accepted, 0 rejected
+    connections.txt: 6 accepted, 0 rejected
+    facilities.txt: 0 accepted, 0 rejected (hash capacity 13, entries 0, collisions 0)
+    departments.txt: 7 accepted, 0 rejected
+    No facilities are loaded.
+    Enter facility ID: Not found: no facility with ID F001
+    Enter facility name: No facilities found with name "Room 101".
+    Matches: 0
+    Enter category: No facilities found with category "Classroom".
+    Matches: 0
+    No facilities are available for a category report.
+    Total facilities: 0
+    Goodbye.
+Exit code: 0
+Result: PASS
+ 
+Test 26: Missing facilities.txt: the report and searches handle the empty list without crashing
+Data directory: testdata/case2_missing_files
+Input: 16, 4, Classroom, 18
+Expected: With facilities.txt missing, the load step prints its 'cannot open' error and continues. The report prints the empty-state message with 'Total facilities: 0', and a category search prints 'Matches: 0'. No crash.
+Actual:
+    No facilities are available for a category report.
+    Total facilities: 0
+    Enter category: No facilities found with category "Classroom".
+    Matches: 0
+    Goodbye.
+Exit code: 0
+Result: PASS
+ 
 ````````````````````````````````````````````````````````````````````````````````````````
-Summary: 17 of 17 tests passed.
+Summary: 26 of 26 tests passed.
