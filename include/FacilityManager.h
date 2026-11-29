@@ -60,6 +60,9 @@ public:
 
     // Search by category. Prints every match in file order and the number of matches
     void SearchByCategory(const string& category) const;
+
+        // Facility category report. Each category with its facility count and percentage of all facilities to one decimal place. Then shows the total
+    void DisplayCategoryReport() const;
 };
 
 #endif // FACILITY_MANAGER_H

@@ -3,6 +3,8 @@
 #include "FacilityManager.h"
 #include "Utils.h"
 #include <fstream>
+#include <iomanip>
+
 using namespace std;
 
 // Reason for each outcome, used in rejection warnings
@@ -215,7 +217,7 @@ void FacilityManager::printMatches(const string& heading, const vector<int>& pos
     cout << "Matches: " << positions.size() << endl;
 }
 
-// Complete-name search. Trimmed, compared ignoring case, internal spaces must match, partial name does not match
+// Complete name search. Trimmed, compared ignoring case, internal spaces must match, partial name does not match
 void FacilityManager::SearchByName(const string& name) const {
     string cleaned = trim(name);
     if (cleaned.empty()) {
@@ -233,7 +235,7 @@ void FacilityManager::SearchByName(const string& name) const {
     printMatches("name \"" + cleaned + "\"", positions);
 }
 
-// Complete-category search. Same rules as the name search
+// Complete category search. Same rules as the name search
 void FacilityManager::SearchByCategory(const string& category) const {
     string cleaned = trim(category);
     if (cleaned.empty()) {
@@ -249,4 +251,46 @@ void FacilityManager::SearchByCategory(const string& category) const {
         }
     }
     printMatches("category \"" + cleaned + "\"", positions);
+}
+
+// Counts the facilities in each category, in the order the categories were first accepted
+// Every facility already holds its category's stored spelling, so differences in capitalization are grouped
+// Percentages use the total of all accepted facilities. The empty case is handled first, so there is never a division by zero
+void FacilityManager::DisplayCategoryReport() const {
+    if (facilities.empty()) {
+        cout << "No facilities are available for a category report." << endl;
+        cout << "Total facilities: 0" << endl;
+        return;
+    }
+
+    vector<int> counts(categories.size(), 0);
+    for (size_t i = 0; i < facilities.size(); i++) {
+        string wanted = toUpperCase(facilities.at(i).GetCategory());
+        for (size_t j = 0; j < categories.size(); j++) {
+            if (toUpperCase(categories.at(j)) == wanted) {
+                counts.at(j)++;
+                break;
+            }
+        }
+    }
+
+    // Column width is dynamic. The longest category plus 2 spaces
+    size_t width = string("Category").size();
+    for (size_t i = 0; i < categories.size(); i++) {
+        if (categories.at(i).size() > width) {
+            width = categories.at(i).size();
+        }
+    }
+    width = width + 2;
+
+    cout << "Facility category report:" << endl;
+    cout << "Category" << string(width - string("Category").size(), ' ') << "Count  |  Percent" << endl;
+    for (size_t i = 0; i < categories.size(); i++) {
+        double percent = counts.at(i) * 100.0 / facilities.size();
+        cout << categories.at(i) << string(width - categories.at(i).size(), ' ')
+     << setw(5) << counts.at(i)
+     << fixed << setprecision(1) << setw(8) << percent << "%" << endl;
+    }
+    cout.unsetf(ios::floatfield); //clear cout format
+    cout << "Total facilities: " << facilities.size() << endl;
 }
