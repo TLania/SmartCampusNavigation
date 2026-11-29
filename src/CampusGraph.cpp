@@ -380,6 +380,7 @@ void CampusGraph::DisplayPaths(const string& startName, const string& endName) c
     for(int current = end; current != -1; current = parent.at(current)){
         path.push_back(current);
     }
+    cout << "From " << buildings.at(start) << " to " << buildings.at(end) << "." << endl;
     for(int i = (int)path.size() - 1; i >= 0; --i){
         cout << buildings.at(path.at(i)) << endl;
     }
