@@ -1,9 +1,9 @@
-Contributions Project 2 - Milestone 1
+Contributions Project 2 - Final Submission
 
 Members and the modules they own
 `````````````````````````````````````````````````````````````````````````````````````````````````````
 Member: Lance Manuel
-  Modules Owned: Facility records, custom hash table, and ID search.
+  Modules Owned: Facility records, custom hash table, ID search, name search, category search, and category report.
   Files: Facility.h/.cpp, FacilityManager.h/.cpp, HashTable.h/.cpp
 
 Member: Taylor Lania
@@ -26,6 +26,38 @@ Repository
 All three members are collaborators on the GitHub repository and commit under
 their own accounts.
 
-
-Individual reflections (3 to 5 sentences) placeholder
+Code review
 `````````````````````````````````````````````````````````````````````````````````````````````````````
+Name: Lance Manuel
+Reviewed: Taylor Lania's CampusGraph.h/.cpp, including the shortest-path and connectivity-report additions.
+Outcome: Minor Typos, No change to the program's results was needed.
+ 
+Name:
+Reviewed:
+Outcome:
+
+Name:
+Reviewed:
+Outcome:
+
+
+Individual reflections (3 to 5 sentences)
+`````````````````````````````````````````````````````````````````````````````````````````````````````
+Lance Manuel:
+I developed the facility records along with a custom hash table that includes searches for facility ID, names, and categories, as well as a category report.
+I implemented separate chaining with a prime capacity of 13, ensuring that the table remains spacious and that every character in an ID influences its designated bucket.
+To ensure consistency, I converted both names and categories to uppercase before comparison, disregarding capitalization and leading spaces.
+I also reviewed Taylor's campus graph code and found only minor wording issues that did not impact the results. One bug I addressed was related to recording a facility's category
+before its record was accepted, which could have resulted in a rejected record adding a category to the report. Now, the category is only recorded once the record is successfully accepted.
+
+
+Taylor Lania:
+ 
+
+
+
+
+
+
+
+Nnamdi Emenike:
