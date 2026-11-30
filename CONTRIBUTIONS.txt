@@ -36,9 +36,9 @@ Name:
 Reviewed:
 Outcome:
 
-Name:
-Reviewed:
-Outcome:
+Name: Nnamdi Emenike
+Reviewed: main.cpp, FacilityManager.cpp, and CampusGraph.cpp.
+Outcome: Reviewed the integration of the department tree with the Final menu, facility search functionality, and graph connectivity reporting. Identified and addressed missing department traversal and statistics calls in main.cpp, incomplete partial-name matching in FacilityManager.cpp, and empty-graph reporting issues in CampusGraph.cpp. The updated modules compiled successfully and passed local integration tests while preserving existing Milestone 1 functionality.
 
 
 Individual reflections (3 to 5 sentences)
@@ -52,12 +52,6 @@ before its record was accepted, which could have resulted in a rejected record a
 
 
 Taylor Lania:
- 
 
-
-
-
-
-
-
-Nnamdi Emenike:
+Nnamdi Emenike: 
+My primary responsibility was developing the department tree using DepartmentNode.h, DepartmentNode.cpp, DepartmentTree.h, and DepartmentTree.cpp. For the Final submission, I implemented postorder traversal, queue-based level-order traversal, and department statistics while maintaining the existing Milestone 1 functionality. I also reviewed main.cpp, FacilityManager.cpp, and CampusGraph.cpp to ensure proper integration between the different modules. One issue I identified and addressed was the facility name search only supporting exact matches rather than case-insensitive partial matches. This project strengthened my understanding of general trees, recursive traversals, memory management, and integrating multiple data structures within a collaborative C++ project.
