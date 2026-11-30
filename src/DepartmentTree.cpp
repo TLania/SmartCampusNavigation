@@ -1,8 +1,11 @@
 // DepartmentTree.cpp
+// Author: Nnamdi Emenike
 // Design: Implements loading and building of the department tree.
 #include "DepartmentTree.h"
 #include "Utils.h"
 #include <fstream>
+#include <queue>
+#include <algorithm>
 using namespace std;
 
 // Readable reason for each outcome, used in warnings and errors
@@ -11,9 +14,9 @@ string GetDepartmentResultMessage(DepartmentResult result) {
         case DEP_RES_ACCEPTED:
             return "Accepted";
         case DEP_RES_BAD_FIELD_COUNT:
-            return "Expected DepartmentName|ParentName)";
+            return "Expected DepartmentName|ParentName";
         case DEP_RES_EMPTY_FIELD:
-            return "Missing a required fieldy";
+            return "Missing a required field";
         case DEP_RES_ROOT_NEEDS_NONE:
             return "The first department, the root, must have parent: none";
         case DEP_RES_ROOT_EXISTS:
@@ -296,4 +299,74 @@ void DepartmentTree::DisplayPreorder() const {
         cout << names.at(i);
     }
     cout << endl;
+}
+
+// Postorder visits each child's subtree before its parent.
+void DepartmentTree::collectPostorder(const DepartmentNode* current, vector<string>& names) const {
+    for (int i = 0; i < current->GetChildCount(); ++i) {
+        collectPostorder(current->GetChildAt(i), names);
+    }
+    names.push_back(current->GetName());
+}
+
+// Print a traversal sequence without indentation.
+void DepartmentTree::DisplayPostorder() const {
+    if (IsEmpty()) {
+        cout << "No departments are loaded." << endl;
+        return;
+    }
+    vector<string> names;
+    collectPostorder(root, names);
+    cout << "Postorder traversal: ";
+    for (size_t i = 0; i < names.size(); ++i) {
+        if (i > 0) cout << ", ";
+        cout << names.at(i);
+    }
+    cout << endl;
+}
+
+// A FIFO queue visits nodes level by level in sibling insertion order.
+void DepartmentTree::DisplayLevelOrder() const {
+    if (IsEmpty()) {
+        cout << "No departments are loaded." << endl;
+        return;
+    }
+    queue<const DepartmentNode*> pending;
+    pending.push(root);
+    cout << "Level-order traversal: ";
+    while (!pending.empty()) {
+        const DepartmentNode* current = pending.front();
+        pending.pop();
+        cout << current->GetName();
+        for (int i = 0; i < current->GetChildCount(); ++i) {
+            pending.push(current->GetChildAt(i));
+        }
+        if (!pending.empty()) cout << ", ";
+    }
+    cout << endl;
+}
+
+// Visit each node once to count leaves and find maximum depth and child count.
+void DepartmentTree::DisplayStatistics() const {
+    if (IsEmpty()) {
+        cout << "No departments are loaded." << endl;
+        cout << "Total departments: 0\nLeaf departments: 0\nTree height: N/A\nMaximum number of children: 0" << endl;
+        return;
+    }
+    int leaves = 0, height = 0, maxChildren = 0;
+    queue<const DepartmentNode*> pending;
+    pending.push(root);
+    while (!pending.empty()) {
+        const DepartmentNode* current = pending.front();
+        pending.pop();
+        int children = current->GetChildCount();
+        if (children == 0) ++leaves;
+        height = max(height, current->GetDepth());
+        maxChildren = max(maxChildren, children);
+        for (int i = 0; i < children; ++i) pending.push(current->GetChildAt(i));
+    }
+    cout << "Total departments: " << count << endl;
+    cout << "Leaf departments: " << leaves << endl;
+    cout << "Tree height: " << height << endl;
+    cout << "Maximum number of children: " << maxChildren << endl;
 }

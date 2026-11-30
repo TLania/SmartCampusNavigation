@@ -1,4 +1,5 @@
 // DepartmentNode.cpp
+// Author: Nnamdi Emenike
 // Design: Implements the department tree node declared in DepartmentNode.h.
 #include "DepartmentNode.h"
 using namespace std;
