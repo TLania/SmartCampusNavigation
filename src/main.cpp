@@ -137,6 +137,10 @@ void shortestPathAction(const CampusGraph& graph) {
     if (!readLine("Enter starting building: ", start)) {
         return;
     }
+    if (trim(start).empty()) {
+        cout << "Error: the building name cannot be blank." << endl;
+        return;
+    }
     if (!readLine("Enter destination building: ", end)) {
         return;
     }
@@ -211,7 +215,7 @@ int main(int argc, char* argv[]) {
 
         int choice = -1;
         if (!parseMenuChoice(line, choice)) {
-            cout << "Error: Enter a number from 1 to 18." << endl;
+            cout << "Error: Enter a number from 1 to 18 (or 0 to exit)." << endl;
             continue;
         }
 
@@ -240,14 +244,11 @@ int main(int argc, char* argv[]) {
         } else if (choice == MENU_PREORDER) {
             departments.DisplayPreorder();
         } else if (choice == MENU_POSTORDER) {
-            // Promise's postorder method
-            cout << "Postorder traversal is not available yet." << endl;
+            departments.DisplayPostorder();
         } else if (choice == MENU_LEVEL_ORDER) {
-            // Promise's level-order method
-            cout << "Level-order traversal is not available yet." << endl;
+            departments.DisplayLevelOrder();
         } else if (choice == MENU_DEPARTMENT_STATISTICS) {
-            // Promise's statistics method
-            cout << "Department statistics are not available yet." << endl;
+            departments.DisplayStatistics();
         } else if (choice == MENU_CATEGORY_REPORT) {
             facilities.DisplayCategoryReport();
         } else if (choice == MENU_CONNECTIVITY_REPORT) {
@@ -255,7 +256,7 @@ int main(int argc, char* argv[]) {
         } else if (choice == MENU_EXIT || choice == MENU_EXIT_ALTERNATE) {
             running = false;
         } else {
-            cout << "Error: Enter a number from 1 to 18." << endl;
+            cout << "Error: Enter a number from 1 to 18 (or 0 to exit)." << endl;
         }
     }
 
