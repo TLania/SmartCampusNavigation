@@ -32,9 +32,9 @@ Name: Lance Manuel
 Reviewed: Taylor Lania's CampusGraph.h/.cpp, including the shortest-path and connectivity-report additions.
 Outcome: Minor Typos, No change to the program's results was needed.
  
-Name:
-Reviewed:
-Outcome:
+Name: Taylor Lania
+Reviewed: DepartmentNode.cpp and DepartmentTree.cpp, 
+Outcome: Tree functions well and department listed were able to be used in other files.
 
 Name: Nnamdi Emenike
 Reviewed: main.cpp, FacilityManager.cpp, and CampusGraph.cpp.
@@ -51,7 +51,10 @@ I also reviewed Taylor's campus graph code and found only minor wording issues t
 before its record was accepted, which could have resulted in a rejected record adding a category to the report. Now, the category is only recorded once the record is successfully accepted.
 
 
-Taylor Lania:
+Taylor Lania: I created the campus graph system which focused on finding the positions of buildings and the best path between each other. This section included
+functions such as displaying graphs, connections, and reachability, Finding buildings, and using BFS to verify paths exists and to use the best bath between two
+buildings. The final section was the connectivity report, which gave a summary on basic building information such as total buildings and connections, highest degree,
+and isolated and connected components. Through this, I gained a better understanding on how BFS search worked as well as how to integrate complex files together. 
 
 Nnamdi Emenike: 
 My primary responsibility was developing the department tree using DepartmentNode.h, DepartmentNode.cpp, DepartmentTree.h, and DepartmentTree.cpp. For the Final submission, I implemented postorder traversal, queue-based level-order traversal, and department statistics while maintaining the existing Milestone 1 functionality. I also reviewed main.cpp, FacilityManager.cpp, and CampusGraph.cpp to ensure proper integration between the different modules. One issue I identified and addressed was the facility name search only supporting exact matches rather than case-insensitive partial matches. This project strengthened my understanding of general trees, recursive traversals, memory management, and integrating multiple data structures within a collaborative C++ project.
