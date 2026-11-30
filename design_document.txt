@@ -1,88 +1,334 @@
-Design Document Project 2 - Final Submission
+ Design Document – Project 2: Final Submission
 
-1. Main classes and modules
-````````````````````````````````````````````````````````````````````````````````````````````````````````````
-Facility          Facility record: ID, name, building, category.
-FacilityManager   Loads facilities.txt, validates records, keeps the facility  list, and searches by ID through the hash table. Also searches by complete name and complete category and prints the category report.
-HashTable         Custom hash table that uses separate chaining; HashNode is one link in a chain. Stores ID -> position of the facility in the FacilityManager list.
-CampusGraph       Buildings, connections, graph display, degrees, BFS reachability, shortest path and the connectivity report.
-DepartmentNode    Tree node: name, parent, children, depth.
-DepartmentTree    Department tree: loading, add, search, hierarchy display, preorder, postorder and level-order traversals, and statistics. Owns and deletes its nodes.
-Utils             Shared text helpers (trim, upper-case, split on '|', skip blank and comment lines).
-main.cpp          Argument handling, loading order and the menu.
- 
-2. Hash table
-````````````````````````````````````````````````````````````````````````````````````````````````````````````
-Key: the facility ID, trimmed and converted to uppercase before hashing and
-storing, so F004 and f004 are the same key.
+Smart Campus Navigation and Facility Analytics System
 
-Hash function (DJB2 style), with unsigned 64-bit arithmetic:
+1. Main Classes and Modules
+````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+Facility: Represents a facility record containing its ID, name, building, and category.
+
+FacilityManager: Loads facilities.txt, validates records, maintains the facility list, and searches by ID through the custom hash table. Supports case-insensitive partial-name searches, complete category searches, and facility category reporting.
+
+HashTable: Custom hash table that uses separate chaining. HashNode represents one link in a chain. Stores facility IDs mapped to their positions in the FacilityManager list.
+
+CampusGraph: Manages buildings, connections, graph display, building degrees, BFS reachability, shortest-path searches, and the graph connectivity report.
+
+DepartmentNode: Represents an individual department containing its name, parent pointer, vector of child pointers, and depth.
+
+DepartmentTree: Manages department loading, insertion, searching, hierarchy display, preorder traversal, postorder traversal, level-order traversal, and department statistics. Owns and deletes its dynamically allocated nodes.
+
+Utils: Provides shared text-processing functions, including trimming whitespace, converting text to uppercase, splitting fields on '|', constructing file paths, and skipping blank and comment lines.
+
+main.cpp: Handles command-line arguments, file-loading order, user input validation, and coordination of all Final menu operations.
+
+2. Hash Table
+````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+Key: The facility ID is trimmed and converted to uppercase before hashing and storing, so F004 and f004 represent the same key.
+
+Hash function: The hash table uses a DJB2-style hash function with unsigned 64-bit arithmetic:
+
     hash = 5381
-    for each character c of the uppercase key:  hash = hash * 33 + c
+    For each character c in the uppercase key:
+        hash = hash * 33 + c
     index = hash % capacity
 
-Collision strategy: We utilize separate chaining, where each bucket is a linked list of nodes. A new key is added at the end of its chain.
-Reasons: 
-(1) a chain can grow, so there is no "table full" case.
-(2) it is simple and safe to implement.
-(3)  lookups only require traversing the one chain for its bucket rather than the entire facility list.
+Collision strategy: Separate chaining is used, where each bucket contains a linked list of nodes. A new key is added at the end of its corresponding chain.
 
-Capacity: The default capacity is set to 13, defined by a constant named `DEFAULT_HASH_CAPACITY`. This prime number doesn’t divide evenly into 33, 
-ensuring that every character in the ID contributes to the bucket’s distribution (in contrast, with a capacity of 11, which does divide 33, only the last character would matter). 
-The table is designed not to resize; as more entries are added, the chains simply grow longer, meaning no entries are rejected due to lack of space.
-The `HashTable` class includes a copy constructor, destructor, and assignment operator—adhering to the rule of three.
+Reasons for choosing separate chaining:
 
-Duplicates: Attempting to insert a key that already exists (case insensitive), the entry is rejected, and the original unchanged.
+1. Chains can grow dynamically, eliminating a fixed table-full condition.
+2. The strategy is straightforward to implement and maintain.
+3. ID lookups only require traversing the corresponding bucket's chain rather than searching the entire facility list.
 
-Collision count: If an accepted insertion goes into a bucket that already contains at least one entry, it counts as one collision.
-A rejected duplicate does not contribute to this count. The load summary displays the capacity, the number of entries, and the collision count,
-such as "hash capacity 13, entries 10, collisions 1" when using sample data (for instance, F007 and F010 sharing a bucket).
-In the test data (`case3_collision`), F001, F017, and F020 occupy the same bucket (resulting in 2 collisions), with a duplicate f001 that does not affect the count.
+Capacity: The default capacity is 13, defined by the constant DEFAULT_HASH_CAPACITY. This prime number does not divide evenly into 33, allowing characters throughout the ID to influence the bucket distribution. The table does not resize; instead, its chains grow as additional entries are inserted. No valid entries are rejected because of table capacity.
 
-3. Campus graph
+The HashTable class implements a copy constructor, destructor, and assignment operator, following the Rule of Three.
+
+Duplicates: When an existing key is inserted, regardless of capitalization, the new entry is rejected and the original entry remains unchanged.
+
+Collision count: An accepted insertion into a bucket that already contains at least one entry counts as one collision. Rejected duplicate entries do not increase the collision count.
+
+The facility load summary displays the hash table capacity, number of entries, and collision count. The sample data produces 10 entries and one collision with a capacity of 13.
+
+The custom collision test directory, case3_collision, contains F001, F017, and F020, which occupy the same bucket and produce two collisions. A duplicate f001 is rejected without increasing the collision count.
+
+3. Campus Graph
 ````````````````````````````````````````````````````````````````````````````````````````````````````````````
-Representation: The campus graph is represented using adjacency lists. Buildings are kept in the order of buildings.txt; the graph is a vector of vectors, where list i holds the
-positions of the neighbors of building i, in the order the connections were accepted. Since each connection is undirected, it is stored at both ends and counted once.
 
-Why adjacency lists instead of a matrix: The campus graph is sparse, meaning there are only a few connections per building.
-Adjacency lists utilize memory in proportion to the actual number of connections, avoiding a fixed size. This flexibility accommodates an unlimited number of buildings and connections.
-Additionally, Breadth-First Search (BFS) can efficiently visit only the neighbors of a building in a consistent and repeatable manner.
+Representation: The campus graph is represented using adjacency lists. Buildings are maintained in the order they appear in buildings.txt. The graph uses a vector of vectors, where each inner vector stores the positions of neighboring buildings in accepted connection order.
 
-Rejected connection records: wrong field count, empty name, unknown building, a building connected to itself, and duplicates (including the reverse order, B|A after A|B).
-Building and connection names are matched without regard to capitalization, and any leading or trailing spaces are removed.
+Each connection is undirected, meaning it is stored in the adjacency lists of both endpoints but counted only once.
 
-BFS: BFS utilizes a queue to manage building positions, along with a visited vector and a distance vector. The starting building is marked as visited and assigned a distance of 0when it is 
-added to the queue; every other building is marked as visited immediately upon being queued, ensuring it is never queued more than once.
-The result lists buildings in the order they are dequeued, displaying the number of connections from the starting building, followed by "Reachable: N of M buildings." 
-An isolated building will only list itself. If the starting building is unknown, an error message is displayed, and the user is returned to the menu.
+Why adjacency lists instead of an adjacency matrix: The campus graph is sparse, meaning most buildings have relatively few connections. Adjacency lists use memory in proportion to the number of buildings and connections, rather than allocating space for every possible connection.
 
+Dynamically sized vectors also avoid arbitrary fixed limits and allow BFS to visit neighboring buildings efficiently while preserving insertion order.
 
-4. Department tree
+Rejected connection records: Records are rejected for incorrect field counts, empty names, unknown buildings, self-connections, and duplicate connections, including reversed duplicates such as B|A after A|B.
+
+Building names are matched without regard to capitalization, and leading and trailing whitespace is removed.
+
+3.1 BFS Reachability
+
+Breadth-First Search uses a queue to manage building positions, along with visited and distance vectors.
+
+The starting building is marked as visited and assigned a distance of zero when it is added to the queue. Each neighboring building is marked as visited immediately when queued, ensuring that no building is added more than once.
+
+Buildings are displayed in the order they are removed from the queue, along with their distance from the starting building. The operation concludes by displaying the reachable building count out of the total number of buildings.
+
+An isolated building only reaches itself. An unknown starting building produces an error and returns the user to the menu.
+
+3.2 Shortest Path
+
+The shortest-path operation uses BFS to find a route containing the fewest connections between two buildings in the unweighted campus graph.
+
+A queue and visited structure are used to explore buildings. A predecessor structure records the building from which each newly discovered building was reached.
+
+Once the destination is reached, the path is reconstructed by following predecessors from the destination back to the starting building. The reconstructed path is reversed to display the buildings in the correct travel order.
+
+Each building in the path is displayed on a separate line, followed by the number of connections required.
+
+When multiple equally short paths exist, the accepted neighbor insertion order determines which path is selected.
+
+Special cases include:
+
+- Identical starting and destination buildings return the building itself with zero connections.
+- Unknown starting or destination buildings produce an appropriate error.
+- Unreachable destinations produce a message indicating that no path exists.
+
+Both BFS operations use the same adjacency-list representation.
+
+4. Department Tree
 ````````````````````````````````````````````````````````````````````````````````````````````````````````````
-A general tree: each DepartmentNode keeps a vector of child pointers, a pointer to its parent, and its depth. The first accepted department is the root and must have parent none;
-any subsequent department must reference a parent that already exists in the tree, ensuring that all names are unique, ignoring capitalization.Children are kept in insertion order.
-A recursive function handles preorder traversal (visiting the node first, followed by each child's subtree). The hierarchy display format follows the same order,
- indenting each level of depth by four spaces. The DepartmentTree class ensures memory management by deleting every node in its destructor and implements the rule of three.
 
-5. File validation (all files)
-````````````````````````````````````````````````````````````````````````````````````````````````````````````
-Blank lines and lines whose first non-space character is '#' are skipped.
-Fields are separated by '|'. A rejected record prints "Warning: <file> line <a>: <reasoning>" (an unknown building or parent is named), and each file prints "<file>: A accepted, B rejected".
- A file that cannot be opened prints an error and is treated as empty. Facility IDs must be F plus three digits; facility records must name a building from buildings.txt.
-Nothing hard-coded: all data comes from the files in the data directory (default data/, or the folder given on the command line).
+Representation: The department hierarchy is implemented as a general tree. Each DepartmentNode contains a department name, a vector of child pointers, a parent pointer, and its depth.
 
-6. Facility name and category search
+Unlike a binary tree, a general tree allows each department to have any number of children. Children are maintained in insertion order.
+
+The first accepted department becomes the root and must specify NONE as its parent in the input file. Every subsequent department must reference a parent that was accepted earlier. Department names must be unique regardless of capitalization.
+
+The root has a depth of zero, and every child has a depth equal to its parent's depth plus one.
+
+4.1 Department Insertion and Search
+
+Departments are added either during file loading or through the menu.
+
+When the tree is empty, a department added through the menu becomes the root without requiring a parent prompt. Otherwise, the user must provide an existing parent department.
+
+Duplicate names, empty names, and unknown parents are rejected without modifying the tree.
+
+Department searches use a recursive tree search that ignores capitalization and outer whitespace. When a department is found, the program displays its name, parent, number of direct children, and depth.
+
+Departments added through the menu exist only in memory and do not modify departments.txt.
+
+4.2 Hierarchy Display
+
+The hierarchy is displayed using preorder traversal, with each department printed on a separate line.
+
+Four spaces of indentation are added for each level of depth, allowing the user to visually distinguish parent departments from their children.
+
+An empty tree displays an appropriate message.
+
+4.3 Preorder Traversal
+
+Preorder traversal uses recursion to visit the current department before recursively visiting each child's subtree.
+
+The traversal follows this order:
+
+1. Visit the current department.
+2. Visit each child's subtree in insertion order.
+
+The resulting department sequence is displayed without indentation.
+
+4.4 Postorder Traversal
+
+Postorder traversal uses recursion to visit every child's subtree before visiting the current department.
+
+The traversal follows this order:
+
+1. Visit each child's subtree in insertion order.
+2. Visit the current department.
+
+This ensures that every descendant is visited before its parent and that the root is visited last.
+
+Each department is visited exactly once, and the resulting sequence is displayed without indentation.
+
+4.5 Level-Order Traversal
+
+Level-order traversal uses a FIFO queue to visit departments one level at a time.
+
+The root is initially added to the queue. While the queue is not empty, the department at the front is removed and visited, and its children are added to the back of the queue in insertion order.
+
+This process continues until every department has been visited.
+
+Unlike preorder and postorder, level-order traversal completes an entire depth level before moving to the next level.
+
+4.6 Department Statistics
+
+The department statistics operation calculates and displays:
+
+- Total departments: The number of departments currently stored in the tree.
+- Leaf departments: The number of departments with no children.
+- Tree height: The maximum depth of any department, measured in edges from the root.
+- Maximum number of children: The largest number of direct children belonging to any individual department.
+
+Statistics are calculated from the current tree and include departments added through the menu.
+
+For an empty tree, the total departments, leaf departments, and maximum children are zero, while the height is displayed as N/A.
+
+For a root-only tree, the total departments and leaf departments are both one, while the height and maximum children are zero.
+
+4.7 Memory Management
+
+The DepartmentTree class owns all dynamically allocated DepartmentNode objects.
+
+Its destructor recursively deletes each department's children before deleting the department itself, ensuring that every allocated node is released.
+
+DepartmentNode objects do not independently delete their children, preventing double deletion.
+
+The DepartmentTree class also follows the Rule of Three by implementing a copy constructor, destructor, and assignment operator. Copies create independent tree nodes rather than sharing ownership of the original nodes.
+
+5. File Validation
 ````````````````````````````````````````````````````````````````````````````````````````````````````````````
-Both searches need the complete name or category. The text typed is trimmed at both ends and compared with each stored name (or category)
-after both are converted to uppercase, so capitalization and outer spaces do not matter, while spaces inside the text must match. The search goes through the facility list in file order,
-so every match is shown in file order followed by "Matches: Y".
-When nothing matches, a message and "Matches: 0" are shown. Names are not unique, so facilities that share a name are all shown.
-A linear scan is used because the hash table is keyed by ID only. One private function prints the matches for both searches.
- 
-7. Facility category report
+
+All four input files are processed using consistent validation rules.
+
+Files are loaded in the following order:
+
+1. buildings.txt
+2. connections.txt
+3. facilities.txt
+4. departments.txt
+
+Blank lines and lines whose first non-whitespace character is '' are skipped. A '' appearing elsewhere in a record is treated as ordinary text.
+
+Records are read using getline and split into fields using '|'. Leading and trailing whitespace, including carriage returns from Windows line endings, is removed while preserving internal spaces.
+
+Records are validated for incorrect field counts, empty required fields, duplicate entries, invalid facility IDs, and unknown references where applicable.
+
+Rejected records display a warning containing the filename, line number, and rejection reason.
+
+Each file produces a load summary using the following general format:
+
+    filename: A accepted, B rejected
+
+If a file cannot be opened, an error identifying the file is displayed, and the file is treated as empty. The program continues loading the remaining files without crashing.
+
+Facility IDs must contain the letter F followed by exactly three digits. Facility and connection records must reference accepted buildings, while department records must reference previously accepted parents.
+
+All data is loaded dynamically from the selected data directory. The default directory is data/, but an alternative directory may be provided through a command-line argument.
+
+6. Facility Name and Category Search
 ````````````````````````````````````````````````````````````````````````````````````````````````````````````
-Each facility keeps the first accepted spelling of its category. The spelling is recorded only after a record is accepted, so a rejected record cannot add a category.
-FacilityManager keeps the distinct categories in the order they were first accepted. The report counts the facilities in each category, grouping spellings that differ
-only by capitalization, and prints the count and the percentage of all loaded facilities to one decimal place (count * 100 / total), followed by the total.
-The first column is as wide as the longest category, so category length has no fixed limit. When no facilities are loaded, the report says so and shows a total of zero;
-that case is handled before any division, so there is no division by zero.
+
+Facility name searches support case-insensitive partial matching. The entered search text is trimmed and converted to uppercase before being compared with each stored facility name.
+
+A facility matches when its name contains the entered search text, regardless of capitalization. Complete-name searches are also supported through this approach.
+
+Category searches require a complete category match while ignoring capitalization and outer whitespace.
+
+Internal spaces remain significant in both searches.
+
+Both operations perform a linear scan through the accepted facility list, preserving the original file order. Every matching facility is displayed with its ID, name, building, and category, followed by the total number of matches.
+
+When no facilities match, an appropriate message and "Matches: 0" are displayed. Blank search input is rejected.
+
+Facility names are not required to be unique, so multiple facilities sharing the same name are all displayed.
+
+A linear scan is used because the custom hash table is keyed exclusively by facility ID. No additional hash table is required for name or category searches.
+
+7. Facility Category Report
+````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+Each facility uses the first accepted spelling of its category. Category spelling is recorded only after a facility record has been accepted, preventing rejected records from introducing categories.
+
+FacilityManager maintains distinct categories in the order they were first accepted.
+
+The report groups categories without regard to capitalization and calculates the number of accepted facilities belonging to each category.
+
+The percentage is calculated using:
+
+    percentage = (category count * 100.0) / total facilities
+
+Each percentage is displayed with exactly one decimal place.
+
+The report displays the category name, facility count, percentage, and total number of accepted facilities.
+
+The category column adjusts to accommodate the longest category name rather than imposing a fixed category length.
+
+When no facilities are loaded, the report displays an appropriate message and a total of zero. This condition is handled before performing percentage calculations, preventing division by zero.
+
+8. Graph Connectivity Report
+````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+The graph connectivity report uses the existing adjacency-list representation to analyze the campus graph.
+
+The report displays:
+
+- Total number of buildings.
+- Total number of undirected connections.
+- Highest building degree and every building sharing that degree.
+- All isolated buildings.
+- Total number of connected components.
+
+The degree of a building is determined by the number of entries in its adjacency list.
+
+The highest degree is calculated by examining all buildings. Every building whose degree equals the maximum is displayed, ensuring that tied buildings are not excluded.
+
+Isolated buildings are identified by an adjacency list containing no neighbors. If no isolated buildings exist, the report displays "None."
+
+Connected components are calculated using BFS and a shared visited structure. Whenever an unvisited building is encountered, a new BFS begins and the component count increases by one.
+
+An isolated building counts as its own connected component.
+
+When no buildings are loaded, the report displays an appropriate empty-state message and zero totals.
+
+All results are calculated from the loaded graph rather than hard-coded values.
+
+9. Final Menu and Error Handling
+````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+The main.cpp file coordinates initialization, file loading, and user interaction while leaving data-structure operations within their respective classes.
+
+The Final menu contains the following options:
+
+1. View all facilities
+2. Search facility by ID
+3. Search facility by name
+4. Search facility by category
+5. View campus graph
+6. Display graph counts and degrees
+7. Find reachable buildings (BFS)
+8. Find shortest path (BFS)
+9. Add department
+10. Search department
+11. Display department hierarchy
+12. Preorder traversal
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+18. Exit
+
+Option 0 is also accepted as an alternative exit command.
+
+Menu input is read as a complete line and validated before being converted into a numeric choice. Blank input, nonnumeric input, and out-of-range choices produce an error and return the user to the menu.
+
+Name prompts use getline to support names containing spaces. Blank names are rejected, and unsuccessful operations do not terminate the program.
+
+The menu repeats until the user selects an exit option or the input stream ends.
+
+10. Code Organization and Memory Management
+````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+The project separates its functionality into header and implementation files to improve readability, maintainability, and collaboration.
+
+Standard C++ containers, including vectors, strings, and queues, are used where appropriate. The required custom hash table, BFS algorithms, and department tree traversals are implemented directly rather than relying on library implementations of those data structures.
+
+Dynamically sized containers avoid arbitrary fixed limits on facilities, buildings, connections, and departments.
+
+The HashTable and DepartmentTree classes manage their dynamically allocated memory through destructors and implement the Rule of Three.
+
+The program preserves all required Milestone 1 functionality while integrating the additional Final submission features through the same shared data structures.
+
