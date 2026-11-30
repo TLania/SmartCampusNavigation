@@ -1,4 +1,5 @@
 // DepartmentTree.h
+// Author: Nnamdi Emenike
 // Design: Implement a hierarchical structure for departments using a general tree that allows for any number of children per node. Loads departments.txt and adds departments in memory.
 // The first department becomes the root with no parent, while following departments reference an existing parent within the tree.
 // Memory: the tree owns every node and deletes them in its destructor.
@@ -35,6 +36,7 @@ private:
     void deleteSubtree(DepartmentNode* current);
     DepartmentNode* copySubtree(const DepartmentNode* source, DepartmentNode* parentCopy);
     void displayHierarchy(const DepartmentNode* current) const;
+    void collectPostorder(const DepartmentNode* current, vector<string>& names) const;
     void collectPreorder(const DepartmentNode* current, vector<string>& names) const;
 
 public:
@@ -71,6 +73,11 @@ public:
 
     // Display the preorder traversal as one sequence
     void DisplayPreorder() const;
+
+    // Final menu operations: traversal sequences and tree statistics.
+    void DisplayPostorder() const;
+    void DisplayLevelOrder() const;
+    void DisplayStatistics() const;
 };
 
 #endif // DEPARTMENT_TREE_H

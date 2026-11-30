@@ -1,6 +1,7 @@
 // DepartmentNode.h
+// Author: Nnamdi Emenike
 // Design: One department in the general tree. A node can have multiple children, stored in a vector in insertion order. 
-// The DepartmentTree manages the nodes and is responsible for their deletion; individual nodes does not delete their children.
+// The DepartmentTree manages the nodes and is responsible for their deletion; individual nodes do not delete their children.
 #ifndef DEPARTMENT_NODE_H
 #define DEPARTMENT_NODE_H
 
