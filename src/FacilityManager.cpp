@@ -217,7 +217,7 @@ void FacilityManager::printMatches(const string& heading, const vector<int>& pos
     cout << "Matches: " << positions.size() << endl;
 }
 
-// Complete name search. Trimmed, compared ignoring case, internal spaces must match, partial name does not match
+// Partial name search. Trimmed, compared ignoring case, internal spaces must match
 void FacilityManager::SearchByName(const string& name) const {
     string cleaned = trim(name);
     if (cleaned.empty()) {
@@ -228,7 +228,7 @@ void FacilityManager::SearchByName(const string& name) const {
     string wanted = toUpperCase(cleaned);
     vector<int> positions;
     for (size_t i = 0; i < facilities.size(); i++) {
-        if (toUpperCase(facilities.at(i).GetName()) == wanted) {
+        if (toUpperCase(facilities.at(i).GetName()).find(wanted) != string::npos) {
             positions.push_back((int)i);
         }
     }

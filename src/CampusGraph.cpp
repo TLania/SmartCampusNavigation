@@ -393,14 +393,14 @@ void CampusGraph::DisplayConnectivityReport() const {
     if(buildings.empty()){ // Check to see if there are any buildings
         cout << "No buildings are loaded." << endl;
         cout << "Total buildings: 0" << endl;
-        cout << "total connections: 0" << endl;
+        cout << "Total connections: 0" << endl;
         cout << "Highest Degree: N/A" << endl;
-        cout << "Isolated Buildings: N/A" << endl;
-        cout << "Connected Components: N/A" << endl;
+        cout << "Isolated buildings: None" << endl;
+        cout << "Connected components: 0" << endl;
         return;
     }
     
-    cout << "Total buildings " << buildings.size() << endl;
+    cout << "Total buildings: " << buildings.size() << endl;
     cout << "Total connections: " << connectionCount << endl;
     
     // Calculate highest degree
@@ -410,7 +410,7 @@ void CampusGraph::DisplayConnectivityReport() const {
             highestDegree = adjacency.at(i).size();
         }
     }
-    cout << "Hiest degree building(s): "  << endl;
+    cout << "Highest degree building(s): "  << endl;
     for(size_t i = 0; i < buildings.size(); ++i){
         if(adjacency.at(i).size() == highestDegree){
             cout << buildings.at(i) << " (" << highestDegree << ")" << endl;
